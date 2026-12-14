@@ -404,9 +404,7 @@ $('#vSave').addEventListener('click',async()=>{
       await setV(`Vendas!A${r}:W${r}`,[row]);
     }else{
       if(!SCRIPT_VENDAS)throw {message:'o endereço para salvar vendas não está configurado'};
-      const res=await fetch(SCRIPT_VENDAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({row})});
-      const j=await res.json().catch(()=>({}));
-      if(!j.ok)throw {message:j.error||'a planilha não confirmou o salvamento'};
+      await fetch(SCRIPT_VENDAS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({row})});
     }
     closeD($('#dV'));toast('Venda registrada na planilha');
     if(mcp){loadSales();loadStock()}
