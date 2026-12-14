@@ -239,6 +239,8 @@ const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(
 const brl=n=>'R$ '+Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const num=s=>{if(typeof s==='number')return s;s=String(s??'').trim().replace(/[^\d,.-]/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return isFinite(n)?n:NaN};
 const pad=n=>String(n).padStart(2,'0');
+const PUB_CAT='https://docs.google.com/spreadsheets/d/e/2PACX-1vTOuJ-H55JqHuNbl93MjQvqvkgidGpRmqOOFTIauv3dD8ucAAlxe_JNBnPBotZ0GSnQv0lxlLVSuy4h/pub?gid=7001&single=true&output=csv';
+function parseCSV(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);out.push(row)}return out}
 const isoToday=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const isoToBr=s=>{const [y,m,d]=String(s).split('-');return d&&m&&y?`${d}/${m}/${y}`:''};
 const brToDate=s=>{const m=String(s).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
@@ -495,7 +497,9 @@ $('#cSave').addEventListener('click',async()=>{
 
 /* ---------- data loading ---------- */
 async function loadCatalog(){
-  const rows=await getV("'Catálogo'!A2:N1000");
+  let rows;
+  if(mcp){rows=await getV("'Catálogo'!A2:N1000")}
+  else{const r=await fetch(PUB_CAT,{cache:'no-store'});if(!r.ok)throw new Error('publicação '+r.status);rows=parseCSV(await r.text()).slice(1)}
   items=rows.filter(r=>r[0]&&r[3]).map(r=>{const p={sku:r[0],marca:r[1]||'',tipo:r[2]||'',linha:r[3]||'',publico:r[4]||'',cod:r[5]||'',loja:r[6]||'',codigo:r[8]||'',preco:num(r[9])||0};p._h=norm([p.marca,p.linha,p.tipo,p.publico,p.sku,p.cod,p.codigo,p.loja].join(' '));return p});
   renderFilters();renderCat();
 }
@@ -512,10 +516,12 @@ async function loadSales(){
 }
 let loading=false;
 async function loadAll(){
-  if(!mcp||loading)return;loading=true;$('#bRef').disabled=true;
+  if(loading)return;loading=true;$('#bRef').disabled=true;
   try{
-    await loadRates();await loadCatalog();
-    await Promise.all([loadStock().catch(()=>{}),loadSales().catch(e=>{$('#mVen').textContent=mcpMsg(e)})]);
+    if(mcp){
+      await loadRates();await loadCatalog();
+      await Promise.all([loadStock().catch(()=>{}),loadSales().catch(e=>{$('#mVen').textContent=mcpMsg(e)})]);
+    }else{await loadCatalog();$('#mVen').textContent='Vendas e estoque só aparecem dentro do claude.ai.'}
     const d=new Date();$('#sub').textContent=`${items.length} produtos · atualizado às ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     if(!items.length){$('#mCat').hidden=false;$('#mCat').textContent='A aba Catálogo está vazia.'}
   }catch(e){
@@ -524,14 +530,13 @@ async function loadAll(){
   loading=false;$('#bRef').disabled=false;
 }
 $('#bRef').addEventListener('click',loadAll);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&mcp)loadAll()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadAll()});
 setInterval(()=>{if(document.visibilityState==='visible')loadAll()},90000);
 
 (async()=>{
   const t=setTimeout(()=>{if(!items.length){$('#mCat').textContent='A planilha está demorando para responder…'}},10000);
   mcp=await claude.use('mcp');
-  if(!mcp){clearTimeout(t);$('#mCat').className='msg err';$('#mCat').textContent='Abra este app pelo link do Claude, com sua conta e o Google Sheets conectados, para ver o catálogo.';$('#sub').textContent='Sem conexão com a planilha';}
-  else{await loadAll();clearTimeout(t)}
+  await loadAll();clearTimeout(t);
 })();
 (async()=>{
   db=await claude.use('db');if(!db)return;
