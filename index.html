@@ -239,6 +239,7 @@ const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(
 const brl=n=>'R$ '+Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const num=s=>{if(typeof s==='number')return s;s=String(s??'').trim().replace(/[^\d,.-]/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return isFinite(n)?n:NaN};
 const pad=n=>String(n).padStart(2,'0');
+const SCRIPT_VENDAS='https://script.google.com/macros/s/AKfycbz_oGvnMkP1_0azd3gG_FSNH7e6C7oPOK8Rf-OcAlYaONrHpA-p5UGOUNCPTN87G7Bs/exec';  // URL do Apps Script (Web App) para gravar vendas, ver instruções
 const PUB_CAT='https://docs.google.com/spreadsheets/d/e/2PACX-1vTOuJ-H55JqHuNbl93MjQvqvkgidGpRmqOOFTIauv3dD8ucAAlxe_JNBnPBotZ0GSnQv0lxlLVSuy4h/pub?gid=7001&single=true&output=csv';
 function parseCSV(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);out.push(row)}return out}
 const isoToday=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -376,7 +377,7 @@ function openSale(p){
   $('#vDue').innerHTML='';vState();renderSum();
   closeD($('#dP'));openD($('#dV'));setTimeout(()=>f.elements.cliente.focus(),50);
 }
-$('#pSell').addEventListener('click',()=>{if(!mcp){toast('Conecte o Google Sheets para registrar vendas.');return}openSale(cur)});
+$('#pSell').addEventListener('click',()=>{openSale(cur)});
 $('#vF').addEventListener('input',e=>{
   if(e.target.name==='data')for(const i of $('#vDue').querySelectorAll('input'))i.value='';
   if(e.target.name==='cond'){const m={'2x':2,'3x':3,'4x':4}[e.target.value];if(m)$('#vF').elements.n.value=m}
@@ -397,11 +398,18 @@ $('#vSave').addEventListener('click',async()=>{
   for(let i=0;i<10;i++)row.push(due[i]||'');
   const b=$('#vSave');b.disabled=true;b.textContent='Salvando…';
   try{
-    const colA=await getV('Vendas!A1:A3000');
-    const r=colA.length+1;
-    await setV(`Vendas!A${r}:W${r}`,[row]);
+    if(mcp){
+      const colA=await getV('Vendas!A1:A3000');
+      const r=colA.length+1;
+      await setV(`Vendas!A${r}:W${r}`,[row]);
+    }else{
+      if(!SCRIPT_VENDAS)throw {message:'o endereço para salvar vendas não está configurado'};
+      const res=await fetch(SCRIPT_VENDAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({row})});
+      const j=await res.json().catch(()=>({}));
+      if(!j.ok)throw {message:j.error||'a planilha não confirmou o salvamento'};
+    }
     closeD($('#dV'));toast('Venda registrada na planilha');
-    loadSales();loadStock();
+    if(mcp){loadSales();loadStock()}
   }catch(e){toast(e&&e.code==='server_unavailable'||e&&e.code==='upstream_error'?'Não deu para confirmar se a venda foi salva. Confira em Vendas antes de tentar de novo.':mcpMsg(e))}
   b.disabled=false;b.textContent='Salvar venda';
 });
