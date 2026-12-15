@@ -3,13 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lista de Preços</title>
-<meta name="claude:search" content="Aplicativo de catálogo e vendas para tablet e celular, ligado a uma planilha do Google. Busca produtos por nome ou marca, mostra preço à vista, parcelado e estoque, registra vendas com cliente, forma de pagamento e parcelas, e mostra a tabela de vendas com parcelas pagas e em aberto. Visual azul-marinho, preto e dourado, com logo da loja e QR code do catálogo.">
+<meta name="robots" content="noindex, nofollow">
+<title>Lojinha do Perigo</title>
+<link rel="icon" href="assets/logo-lojinha.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--navy:#0b1d3a;--navy2:#13294f;--gold:#c9a227;--gold2:#e3c565;--blk:#0a0a0a;--bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0a0a0a,#f2f2f2);--mut:light-dark(#5d6573,#a3a9b3);--line:light-dark(#e4e6ea,#242a33);--card:light-dark(#fff,#111722);--soft:light-dark(#f3f4f6,#182030);--ok:light-dark(#0f7a3d,#4cc27e);--bad:light-dark(#b3261e,#ff8a80)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--navy:#171b28;--navy2:#1f2434;--gold:#22d3ee;--gold2:#ffc93c;--pink:#ff3d8b;--blk:#07080c;--bg:#0b0d13;--ink:#f4f6fa;--mut:#9aa3b5;--line:#272d3d;--card:#131722;--soft:#1a1f2c;--ok:#4cc27e;--bad:#ff5a7a}
+body{background:radial-gradient(1200px 500px at 80% -10%,rgba(34,211,238,.08),transparent 60%),var(--bg)!important}
+.pr{color:var(--gold2)}.nm{color:#fff}
+.card{transition:border-color .15s,transform .15s}.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.btn.g,.hb.g{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 4px 18px rgba(34,211,238,.25)}
+
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
@@ -21,24 +26,30 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 <body>
 
 <style>
-header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left))}
+header{background:radial-gradient(600px 220px at 15% 0%,rgba(34,211,238,.22),transparent 70%),radial-gradient(500px 200px at 95% 100%,rgba(255,61,139,.16),transparent 70%),#07080c;color:#fff;border-bottom:3px solid var(--gold);box-shadow:0 3px 0 var(--gold2);padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left))}
 .top{max-width:1240px;margin:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.logo{width:64px;height:64px;border-radius:14px;background:var(--blk);border:2px solid var(--gold);display:grid;place-items:center;overflow:hidden;flex:none;color:var(--gold);font-weight:800;font-size:24px}
-.logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.logo{width:84px;height:84px;border-radius:20px;background:transparent;filter:drop-shadow(0 0 12px rgba(34,211,238,.35));display:grid;place-items:center;overflow:hidden;flex:none;color:var(--gold);font-weight:800;font-size:24px}
+.logo img{width:100%;height:100%;object-fit:contain}
 .ttl{flex:1 1 200px}
-h1{font-size:clamp(28px,5.5vw,42px);line-height:1.05;font-weight:800;margin:0;letter-spacing:-.01em}
+h1{font-family:'Lilita One',Manrope,sans-serif;font-weight:400;font-size:clamp(30px,6vw,48px);line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;font-style:italic;text-shadow:0 3px 0 #000}
+h1 span{color:var(--gold);text-shadow:0 3px 0 #000,0 0 18px rgba(34,211,238,.5)}
+#vVen h2,.sh h2{font-family:'Lilita One',Manrope,sans-serif;font-weight:400;letter-spacing:.01em}
 #sub{font-size:14px;color:var(--gold2);margin-top:4px}
 .nav{display:flex;gap:8px;flex-wrap:wrap}
-.hb{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:#fff;font-weight:700}
-.hb[aria-current=page],.hb.g{background:var(--gold);color:var(--blk)}
+.hb{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(34,211,238,.6);background:rgba(255,255,255,.03);color:#fff;font-weight:700}
+.hb[aria-current=page]{background:var(--gold);color:var(--blk);border-color:var(--gold)}
+.hb.g{background:var(--gold2);color:var(--blk);border-color:var(--gold2)}
 </style>
 <header>
   <div class="top">
-    <div class="logo" id="logo" aria-hidden="true">LP</div>
-    <div class="ttl"><h1>Lista de Preços</h1><div id="sub">Conectando à planilha…</div></div>
+    <div class="logo" id="logo" aria-hidden="true"><img src="assets/logo-lojinha.png" alt=""></div>
+    <div class="ttl"><h1>Lojinha do <span>Perigo</span></h1><div id="sub">Conectando à planilha…</div></div>
     <nav class="nav">
       <button class="hb" type="button" data-go="catalogo" aria-current="page">Catálogo</button>
       <button class="hb" type="button" data-go="vendas">Vendas</button>
+      <button class="hb g" type="button" id="bNew">+ Produto</button>
+      <button class="hb" type="button" id="bGen">Gerar catálogo</button>
+      <button class="hb" type="button" id="bVit" aria-pressed="false">Vitrine</button>
       <button class="hb" type="button" id="bQr">QR</button>
       <button class="hb" type="button" id="bCfg">Ajustes</button>
       <button class="hb" type="button" id="bRef" aria-label="Atualizar dados">↻</button>
@@ -113,6 +124,15 @@ td.n{text-align:right;white-space:nowrap;font-weight:700}
 .pq.ok{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
 .pq.late{border-color:var(--bad);color:var(--bad)}
 .tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.tag.x{background:var(--bad);color:#fff}
+:root.vit .stk,:root.vit [data-go],:root.vit #bNew,:root.vit #bCfg,:root.vit #bRef,:root.vit #pSell,:root.vit #pEd,:root.vit #pPhoto,:root.vit #pEditP{display:none!important}
+:root.vit #bVit{background:var(--gold);color:var(--blk)}
+.gprev{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:12px 0}
+.gprev img{width:100%;border-radius:8px;border:1px solid var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+tr.cx td{opacity:.55}tr.cx td:last-child{opacity:1}
+.card.off .ph,.card.off .bd{opacity:.5}
+.msgta{width:100%;min-height:300px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:12px;font:15px/1.45 inherit;resize:vertical}
 @media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:600;font-size:13px}.stack td:empty{display:none}}
 </style>
 <main id="vVen" hidden>
@@ -123,7 +143,7 @@ td.n{text-align:right;white-space:nowrap;font-weight:700}
     <select class="sel" id="vf" aria-label="Filtrar vendas"><option value="">Todas</option><option value="aberto">Com parcelas em aberto</option><option value="Crediário da loja">Crediário da loja</option><option value="Cartão de crédito">Cartão de crédito</option><option value="Pix">Pix</option><option value="Dinheiro">Dinheiro</option></select>
   </div>
   <p class="msg" id="mVen">Carregando vendas…</p>
-  <div class="scroll"><table class="stack" id="tVen"><thead><tr><th>Data</th><th>Cliente</th><th>Produto</th><th>Qtd</th><th>Valor</th><th>Pagamento</th><th>Parcelas</th></tr></thead><tbody></tbody></table></div>
+  <div class="scroll"><table class="stack" id="tVen"><thead><tr><th>Data</th><th>Cliente</th><th>Produto</th><th>Qtd</th><th>Valor</th><th>Pagamento</th><th>Parcelas</th><th>Ações</th></tr></thead><tbody></tbody></table></div>
 </main>
 
 <style>
@@ -176,20 +196,23 @@ td.n{text-align:right;white-space:nowrap;font-weight:700}
   <div class="row" id="pPhoto"><label class="btn p">Escolher ou tirar foto<input id="pFile" type="file" accept="image/*" hidden></label><button class="btn d" type="button" id="pRm">Remover foto</button></div>
   <div class="prices" id="pPr"></div>
   <dl class="info" id="pInfo"></dl>
-  <div class="row"><button class="btn g" type="button" id="pSell" style="flex:1">Registrar venda</button><a class="btn" id="pEdit" target="_blank" rel="noopener">Editar na planilha</a></div>
+  <div class="row"><button class="btn g" type="button" id="pSell" style="flex:1">Registrar venda</button><button class="btn p" type="button" id="pEd">Editar produto</button></div>
+  <div class="row"><a class="btn" id="pWa" target="_blank" rel="noopener" style="flex:1">Enviar este produto pelo WhatsApp</a></div>
+  <p class="note" id="pEditP"><a id="pEdit" target="_blank" rel="noopener" style="color:var(--mut)">Abrir a planilha</a></p>
 </div></div>
 
 <div class="dlg" id="dV" role="dialog" aria-modal="true" aria-labelledby="vT"><div class="sheet">
   <div class="sh"><h2 id="vT">Nova venda</h2><button class="x" type="button" data-close aria-label="Fechar">×</button></div>
   <p class="note" id="vProd" style="margin:0 0 12px;font-size:15px;color:var(--ink)"></p>
   <form class="f" id="vF" novalidate>
-    <label class="w">Nome do cliente<input name="cliente" autocomplete="off" required></label>
+    <label class="w">Nome do cliente<input name="cliente" list="cliList" autocomplete="off" required placeholder="Digite para buscar ou cadastrar"><datalist id="cliList"></datalist></label>
+    <label class="w">Telefone (WhatsApp)<input name="tel" type="tel" inputmode="tel" autocomplete="off" placeholder="(11) 98765-4321"><small id="vCliInfo" style="font-weight:500"></small></label>
     <label>Data da venda<input name="data" type="date" required></label>
     <label>Quantidade<input name="qtd" type="number" min="1" step="1" value="1" inputmode="numeric" required></label>
-    <div class="w fl">Valor<div class="opts" id="vOpts"></div></div>
-    <label class="w" id="vOutroL" hidden>Valor unitário combinado (R$)<input name="outro" inputmode="decimal" placeholder="Ex.: 175,00"></label>
     <div class="w fl">Forma de pagamento<div class="opts" id="vPay"></div></div>
     <label id="vNL" hidden>Nº de parcelas<select name="n"></select></label>
+    <div class="w fl">Valor<div class="opts" id="vOpts"></div></div>
+    <label class="w" id="vOutroL" hidden>Valor unitário combinado (R$)<input name="outro" inputmode="decimal" placeholder="Ex.: 175,00"></label>
     <div class="w fl" id="vDueL" hidden>Datas de pagamento das parcelas<div class="due" id="vDue"></div></div>
   </form>
   <div class="sum"><span id="vSumL">Total</span><b id="vSum">R$ 0,00</b></div>
@@ -201,6 +224,50 @@ td.n{text-align:right;white-space:nowrap;font-weight:700}
   <div class="sh"><h2 id="payT">Parcela</h2><button class="x" type="button" data-close aria-label="Fechar">×</button></div>
   <p id="payTx" style="margin:0"></p>
   <div class="row"><button class="btn g" type="button" id="payOk">Marcar como paga hoje</button><button class="btn d" type="button" id="payUndo">Desfazer pagamento</button></div>
+</div></div>
+
+<div class="dlg" id="dE" role="dialog" aria-modal="true" aria-labelledby="eT"><div class="sheet">
+  <div class="sh"><h2 id="eT">Novo produto</h2><button class="x" type="button" data-close aria-label="Fechar">×</button></div>
+  <form class="f" id="eF" novalidate>
+    <label>Marca<input name="marca" list="eMarcas" autocomplete="off" required><datalist id="eMarcas"></datalist></label>
+    <label>Tipo<input name="tipo" list="eTipos" autocomplete="off" placeholder="Ex.: Perfume"><datalist id="eTipos"></datalist></label>
+    <label class="w">Nome / linha<input name="linha" autocomplete="off" required placeholder="Ex.: Yara Elixir EDP 100ml"></label>
+    <label>Público<select name="publico"><option value="">—</option><option>Feminino</option><option>Masculino</option><option>Unissex</option></select></label>
+    <label>Cód. fabricante<input name="cod" autocomplete="off"></label>
+    <label>Loja (fornecedor)<input name="loja" list="eLojas" autocomplete="off"><datalist id="eLojas"></datalist></label>
+    <label>Preço à vista (R$)<input name="preco" inputmode="decimal" required placeholder="Ex.: 250,00"></label>
+    <label class="w">Quantidade em estoque<input name="qtd" type="number" min="0" step="1" inputmode="numeric" required></label>
+  </form>
+  <p class="note" id="eNote">Os valores em 2x, 3x e 4x são calculados pela planilha com os acréscimos de Ajustes.</p>
+  <div class="row"><button class="btn g" type="button" id="eSave" style="flex:1">Salvar produto</button><button class="btn d" type="button" id="eOff" hidden>Desativar</button></div>
+</div></div>
+
+<div class="dlg" id="dG" role="dialog" aria-modal="true" aria-labelledby="gT"><div class="sheet">
+  <div class="sh"><h2 id="gT">Catálogo para clientes</h2><button class="x" type="button" data-close aria-label="Fechar">×</button></div>
+  <form class="f" id="gF">
+    <label class="w">Quais produtos<select name="esc"><option value="tela">Os que estão filtrados na tela agora</option><option value="todos">Todos os disponíveis</option></select></label>
+    <label class="w">Título<input name="tit" value="Lojinha do Perigo"></label>
+    <label class="w" style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" name="parc" checked style="height:auto"> Mostrar valor parcelado (4x)</label>
+  </form>
+  <p class="note">Gera imagens (8 produtos por imagem) só com produtos ativos e com estoque, sem quantidades. Dá para enviar pelo WhatsApp ou baixar.</p>
+  <div class="row"><button class="btn g" type="button" id="gRun" style="flex:1">Gerar imagens</button></div>
+  <div class="gprev" id="gPrev"></div>
+  <div class="row" id="gAct" hidden><button class="btn p" type="button" id="gShare" style="flex:1">Compartilhar</button><button class="btn" type="button" id="gDown">Baixar imagens</button></div>
+</div></div>
+
+<div class="dlg" id="dM" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="sheet">
+  <div class="sh"><h2 id="mT">Mensagem para o cliente</h2><button class="x" type="button" data-close aria-label="Fechar">×</button></div>
+  <p class="note" id="mTo" style="margin:0 0 8px"></p>
+  <textarea class="msgta" id="mTx" aria-label="Texto da mensagem"></textarea>
+  <p class="note">Você pode editar o texto antes de enviar. O WhatsApp abre com a mensagem pronta; é só tocar em enviar.</p>
+  <div class="row"><a class="btn g" id="mWa" target="_blank" rel="noopener" style="flex:1">Abrir no WhatsApp</a><button class="btn" type="button" id="mCopy">Copiar texto</button></div>
+</div></div>
+
+<div class="dlg" id="dX" role="dialog" aria-modal="true" aria-labelledby="xT"><div class="sheet">
+  <div class="sh"><h2 id="xT">Cancelar venda?</h2><button class="x" type="button" data-close aria-label="Fechar">×</button></div>
+  <p id="xTx" style="margin:0"></p>
+  <p class="note">A venda continua na planilha marcada como Cancelada, e o produto volta para o estoque.</p>
+  <div class="row"><button class="btn d" type="button" id="xOk">Cancelar venda</button><button class="btn" type="button" data-close>Voltar</button></div>
 </div></div>
 
 <div class="dlg" id="dQ" role="dialog" aria-modal="true" aria-labelledby="qT"><div class="sheet">
@@ -227,330 +294,7 @@ td.n{text-align:right;white-space:nowrap;font-weight:700}
 <div id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script>
-{
-const SID='13MOh7Yfm6IPgJC0h4ANiyym-Da1PQZ1SObNWEP4_IMI',GS='Google Sheets';
-const SHEET_URL='https://docs.google.com/spreadsheets/d/'+SID+'/edit';
-const DEF_QR='https://claude.ai/artifact/AgfScY7DPtuvqVzjHE2sMb';
-const PAYS=['Pix','Dinheiro','Cartão de crédito','Crediário da loja'];
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const brl=n=>'R$ '+Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const num=s=>{if(typeof s==='number')return s;s=String(s??'').trim().replace(/[^\d,.-]/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return isFinite(n)?n:NaN};
-const pad=n=>String(n).padStart(2,'0');
-const SCRIPT_VENDAS='https://script.google.com/macros/s/AKfycbz_oGvnMkP1_0azd3gG_FSNH7e6C7oPOK8Rf-OcAlYaONrHpA-p5UGOUNCPTN87G7Bs/exec';  // URL do Apps Script (Web App) para gravar vendas, ver instruções
-const PUB_CAT='https://docs.google.com/spreadsheets/d/e/2PACX-1vTOuJ-H55JqHuNbl93MjQvqvkgidGpRmqOOFTIauv3dD8ucAAlxe_JNBnPBotZ0GSnQv0lxlLVSuy4h/pub?gid=7001&single=true&output=csv';
-function parseCSV(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);out.push(row)}return out}
-const isoToday=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-const isoToBr=s=>{const [y,m,d]=String(s).split('-');return d&&m&&y?`${d}/${m}/${y}`:''};
-const brToDate=s=>{const m=String(s).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
-const addMonths=(iso,k)=>{const [y,m,d]=iso.split('-').map(Number);const t=new Date(y,m-1+k,1);const last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(d,last));return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())};
-const colL=n=>{let s='';while(n){const r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s};
-
-let mcp=null,db=null,assets=null;
-let items=[],stock={},sales=[],rate={p2:.10,p3:.15,p4:.25},rateRows={},fotos={},appCfg={},cur=null,payCtx=null;
-const st={q:'',brand:'',tipo:'',sort:'marca',vq:'',vf:''};
-try{const s=JSON.parse(localStorage.getItem('lp-ui')||'{}');if(s.sort)st.sort=s.sort}catch(e){}
-$('#sort').value=st.sort;
-$('#pEdit').href=SHEET_URL;$('#cSheet').href=SHEET_URL;
-
-function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2800)}
-function mcpMsg(e){
-  const c=e&&e.code;
-  if(c==='server_not_connected'||c==='selection_required')return 'O Google Sheets não está conectado. Conecte em claude.ai → Configurações → Conectores e toque em ↻.';
-  if(c==='needs_reauth')return 'A conexão com o Google Sheets expirou. Reconecte em claude.ai → Configurações → Conectores.';
-  if(c==='not_in_manifest'||c==='approval_required')return 'O app precisa da sua permissão para usar o Google Sheets. Toque em ↻ e permita o acesso.';
-  if(c==='blocked_by_policy')return 'O acesso ao Google Sheets não está disponível para este app.';
-  if(c==='held_export')return e.message||'Conectores não estão disponíveis nesta visualização.';
-  if(c==='server_unavailable')return 'O Google Sheets não respondeu agora. Tente de novo em instantes.';
-  return 'Não foi possível falar com a planilha'+(e&&e.message?': '+e.message:'.');
-}
-function vals(res){let p=res&&res.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){}}if(p&&p.content&&!Array.isArray(p.content))p=p.content;return (p&&p.values)||[]}
-async function getV(range){return vals(await mcp.callTool(GS,'get_values',{spreadsheetId:SID,range},{cache:false}))}
-async function setV(range,values){return mcp.callTool(GS,'update_values',{spreadsheetId:SID,range,values})}
-
-/* ---------- catalog ---------- */
-function photo(p){const f=fotos[p.sku];return f&&String(f.img).startsWith('/_blob/')?f.img:''}
-function thumb(p){
-  const u=photo(p);if(u)return `<img src="${esc(u)}" alt="" loading="lazy">`;
-  const ini=String(p.marca||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-  return `<div class="ini">${esc(ini)}<small>${esc(p.tipo)}</small></div>`;
-}
-const opts=p=>[['vista','À vista',p.preco,1],['2x','2x',p.preco*(1+rate.p2),2],['3x','3x',p.preco*(1+rate.p3),3],['4x','4x ou mais',p.preco*(1+rate.p4),4]];
-function stockOf(p){const s=stock[p.sku];return s==null?null:s}
-function filtered(){
-  const w=norm(st.q).split(/\s+/).filter(Boolean);
-  let v=items.filter(p=>(!st.tipo||p.tipo===st.tipo)&&(!st.brand||p.marca===st.brand)&&w.every(x=>p._h.includes(x)));
-  const by=(a,b)=>a.marca.localeCompare(b.marca,'pt-BR')||a.linha.localeCompare(b.linha,'pt-BR');
-  const f={menor:(a,b)=>a.preco-b.preco||by(a,b),maior:(a,b)=>b.preco-a.preco||by(a,b),estoque:(a,b)=>(stockOf(b)??-1)-(stockOf(a)??-1)||by(a,b)}[st.sort]||by;
-  return v.sort(f);
-}
-function renderCat(){
-  const v=filtered();
-  $('#list').innerHTML=v.map(p=>{
-    const s=stockOf(p),o=opts(p);
-    return `<button class="card" type="button" data-sku="${esc(p.sku)}"><div class="ph">${thumb(p)}${s==null?'':`<span class="stk${s<=0?' z':''}">${s<=0?'Sem estoque':s+' em estoque'}</span>`}</div>
-    <div class="bd"><span class="mk">${esc(p.marca)}</span><span class="nm">${esc(p.linha)}</span><span class="tp">${esc(p.tipo)}${p.publico?' · '+esc(p.publico):''}</span>
-    <span class="pr">${brl(p.preco)}</span><span class="pc">${o.slice(1).map(([,k,t])=>`<b>${k==='4x ou mais'?'4x+':k}</b> ${brl(t)}`).join(' · ')}</span></div></button>`}).join('');
-  if(items.length){$('#mCat').hidden=!!v.length;$('#mCat').className='msg';$('#mCat').textContent='Nenhum produto encontrado para essa busca.'}
-}
-function renderFilters(){
-  const ts=[...new Set(items.map(p=>p.tipo).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
-  const bs=[...new Set(items.map(p=>p.marca).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
-  if(st.tipo&&!ts.includes(st.tipo))st.tipo='';if(st.brand&&!bs.includes(st.brand))st.brand='';
-  $('#chips').innerHTML=['',...ts].map(t=>`<button class="chip" type="button" data-t="${esc(t)}" aria-pressed="${t===st.tipo}">${t?esc(t):'Todos'}</button>`).join('');
-  $('#brand').innerHTML='<option value="">Todas as marcas</option>'+bs.map(b=>`<option${b===st.brand?' selected':''} value="${esc(b)}">${esc(b)}</option>`).join('');
-}
-let qT;
-$('#q').addEventListener('input',e=>{clearTimeout(qT);$('#clr').hidden=!e.target.value;qT=setTimeout(()=>{st.q=e.target.value;renderCat()},60)});
-$('#clr').addEventListener('click',()=>{$('#q').value='';st.q='';$('#clr').hidden=true;renderCat();$('#q').focus()});
-$('#brand').addEventListener('change',e=>{st.brand=e.target.value;renderCat()});
-$('#sort').addEventListener('change',e=>{st.sort=e.target.value;try{localStorage.setItem('lp-ui',JSON.stringify({sort:st.sort}))}catch(x){}renderCat()});
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.tipo=b.dataset.t;for(const c of document.querySelectorAll('.chip'))c.setAttribute('aria-pressed',c===b);renderCat()});
-
-/* ---------- dialogs ---------- */
-const openD=d=>{d.classList.add('on');document.body.style.overflow='hidden'};
-const closeD=d=>{d.classList.remove('on');if(!document.querySelector('.dlg.on'))document.body.style.overflow=''};
-for(const d of document.querySelectorAll('.dlg'))d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))closeD(d)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=[...document.querySelectorAll('.dlg.on')].pop();if(o)closeD(o)}});
-
-function fillP(p){
-  cur=p;
-  $('#pT').textContent=`${p.marca} ${p.linha}`;
-  $('#pImg').innerHTML=thumb(p);
-  const o=opts(p);
-  $('#pPr').innerHTML=`<div class="main"><span>À vista</span><b>${brl(p.preco)}</b></div>`+o.slice(1).map(([,k,t,n])=>`<div><span>${k}</span><b>${brl(t)}</b><em>${n}x de ${brl(t/n)}</em></div>`).join('');
-  const s=stockOf(p);
-  const info=[['SKU',p.sku],['Estoque',s==null?'—':String(s)],['Tipo',p.tipo],['Público',p.publico],['Código',p.codigo],['Cód. fabricante',p.cod],['Loja',p.loja]].filter(x=>x[1]);
-  $('#pInfo').innerHTML=info.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
-  $('#pPhoto').hidden=!assets||!db;$('#pRm').hidden=!photo(p);
-}
-$('#list').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const p=items.find(x=>x.sku===c.dataset.sku);if(p){fillP(p);openD($('#dP'))}});
-
-/* photos */
-function shrink(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',.86)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
-$('#pFile').addEventListener('change',async e=>{
-  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!cur)return;
-  toast('Enviando foto…');
-  try{const b=await shrink(f,1200);const a=await assets.upload(b);const old=fotos[cur.sku]&&fotos[cur.sku].imgId;await db.doc('fotos/'+cur.sku).set({img:a.url,imgId:a.id});if(old)assets.delete(old).catch(()=>{});toast('Foto salva')}
-  catch(err){toast(err&&err.code==='unsupported_type'?err.message:'Não foi possível enviar a foto.')}
-});
-$('#pRm').addEventListener('click',async()=>{const old=fotos[cur.sku]&&fotos[cur.sku].imgId;try{await db.doc('fotos/'+cur.sku).delete();if(old)assets.delete(old).catch(()=>{});toast('Foto removida')}catch(e){toast('Não foi possível remover.')}});
-
-/* ---------- sale ---------- */
-function vState(){
-  const f=$('#vF'),p=cur;const o=opts(p);
-  const sel=f.querySelector('input[name=cond]:checked');const cond=sel?sel.value:'vista';
-  $('#vOutroL').hidden=cond!=='outro';
-  let unit=cond==='outro'?num(f.elements.outro.value):(o.find(x=>x[0]===cond)||o[0])[2];
-  const qtd=Math.max(1,parseInt(f.elements.qtd.value)||1);
-  const pay=(f.querySelector('input[name=pay]:checked')||{}).value||'';
-  const parc=pay==='Cartão de crédito'||pay==='Crediário da loja';
-  $('#vNL').hidden=!parc;
-  const n=parc?Math.max(1,parseInt(f.elements.n.value)||1):1;
-  const total=isFinite(unit)?Math.round(unit*qtd*100)/100:NaN;
-  $('#vDueL').hidden=pay!=='Crediário da loja';
-  return {cond,unit,qtd,pay,n,total};
-}
-function renderDue(){
-  const f=$('#vF'),s=vState(),box=$('#vDue');
-  if(s.pay!=='Crediário da loja'){box.innerHTML='';return}
-  const prev=[...box.querySelectorAll('input')].map(i=>i.value);
-  const base=f.elements.data.value||isoToday();
-  box.innerHTML=Array.from({length:s.n},(_,i)=>`<label class="fl">Parcela ${i+1}<input type="date" data-i="${i}" value="${esc(prev[i]||addMonths(base,i+1))}" style="height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:0 10px;font-size:16px;color:var(--ink)"></label>`).join('');
-}
-function renderSum(){
-  const s=vState();
-  $('#vSum').textContent=isFinite(s.total)?brl(s.total):'—';
-  $('#vSumL').textContent=s.n>1&&isFinite(s.total)?`Total · ${s.n}x de ${brl(s.total/s.n)}`:'Total';
-  const stk=stockOf(cur);
-  $('#vWarn').textContent=stk!=null&&s.qtd>stk?`Atenção: o estoque atual deste produto é ${stk}.`:'';
-}
-function openSale(p){
-  cur=p;const f=$('#vF');f.reset();
-  $('#vProd').innerHTML=`<b>${esc(p.marca)}</b> ${esc(p.linha)} · <span style="color:var(--mut)">${esc(p.sku)}</span>`;
-  f.elements.data.value=isoToday();f.elements.qtd.value=1;
-  $('#vOpts').innerHTML=opts(p).map(([k,l,t],i)=>`<label class="opt"><input type="radio" name="cond" value="${k}"${i===0?' checked':''}><span>${l}<small>${brl(t)}</small></span></label>`).join('')+`<label class="opt"><input type="radio" name="cond" value="outro"><span>Outro valor<small>digitar</small></span></label>`;
-  $('#vPay').innerHTML=PAYS.map((x,i)=>`<label class="opt"><input type="radio" name="pay" value="${esc(x)}"${i===0?' checked':''}><span>${esc(x)}</span></label>`).join('');
-  f.elements.n.innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}x</option>`).join('');
-  $('#vDue').innerHTML='';vState();renderSum();
-  closeD($('#dP'));openD($('#dV'));setTimeout(()=>f.elements.cliente.focus(),50);
-}
-$('#pSell').addEventListener('click',()=>{openSale(cur)});
-$('#vF').addEventListener('input',e=>{
-  if(e.target.name==='data')for(const i of $('#vDue').querySelectorAll('input'))i.value='';
-  if(e.target.name==='cond'){const m={'2x':2,'3x':3,'4x':4}[e.target.value];if(m)$('#vF').elements.n.value=m}
-  if(['cond','pay','n','data'].includes(e.target.name)||e.target.name==='n')renderDue();
-  renderSum();
-});
-$('#vF').addEventListener('change',e=>{if(e.target.name==='n'||e.target.name==='pay'){renderDue();renderSum()}});
-$('#vSave').addEventListener('click',async()=>{
-  const f=$('#vF'),s=vState(),cli=f.elements.cliente.value.trim(),data=f.elements.data.value;
-  if(!cli){toast('Informe o nome do cliente.');f.elements.cliente.focus();return}
-  if(!data){toast('Informe a data da venda.');return}
-  if(!(s.total>0)){toast('Informe um valor válido.');return}
-  const due=s.pay==='Crediário da loja'?[...$('#vDue').querySelectorAll('input')].map(i=>isoToBr(i.value)):[];
-  if(due.some(d=>!d)){toast('Preencha a data de todas as parcelas.');return}
-  const d=new Date(),id='V'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds());
-  const condL=s.cond==='vista'?'À vista':s.cond==='4x'?'4x ou mais':s.cond==='outro'?'Valor combinado':s.cond;
-  const row=[id,isoToBr(data),cur.sku,cur.marca,cur.linha,s.qtd,cli,s.pay,condL,s.n,s.unit,s.total,Math.round(s.total/s.n*100)/100];
-  for(let i=0;i<10;i++)row.push(due[i]||'');
-  const b=$('#vSave');b.disabled=true;b.textContent='Salvando…';
-  try{
-    if(mcp){
-      const colA=await getV('Vendas!A1:A3000');
-      const r=colA.length+1;
-      await setV(`Vendas!A${r}:W${r}`,[row]);
-    }else{
-      if(!SCRIPT_VENDAS)throw {message:'o endereço para salvar vendas não está configurado'};
-      await fetch(SCRIPT_VENDAS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({row})});
-    }
-    closeD($('#dV'));toast('Venda registrada na planilha');
-    if(mcp){loadSales();loadStock()}
-  }catch(e){toast(e&&e.code==='server_unavailable'||e&&e.code==='upstream_error'?'Não deu para confirmar se a venda foi salva. Confira em Vendas antes de tentar de novo.':mcpMsg(e))}
-  b.disabled=false;b.textContent='Salvar venda';
-});
-
-/* ---------- sales view ---------- */
-function saleObj(r,i){
-  const g=k=>r[k]??'';
-  const n=parseInt(g(9))||1,o={row:i+2,id:g(0),data:g(1),sku:g(2),marca:g(3),prod:g(4),qtd:num(g(5))||0,cli:g(6),pay:g(7),cond:g(8),n,unit:num(g(10)),total:num(g(11)),vp:num(g(12)),parc:[]};
-  for(let k=0;k<n&&k<10;k++)o.parc.push({k,venc:g(13+k),pago:g(23+k)});
-  o.aberto=o.pay==='Crediário da loja'?o.parc.filter(p=>!p.pago).length*(o.vp||0):0;
-  o._h=norm([o.cli,o.marca,o.prod,o.sku,o.pay,o.id].join(' '));
-  return o;
-}
-function renderSales(){
-  const w=norm(st.vq).split(/\s+/).filter(Boolean);
-  const v=sales.filter(s=>w.every(x=>s._h.includes(x))&&(!st.vf||(st.vf==='aberto'?s.aberto>0:s.pay===st.vf))).slice().reverse();
-  const tot=sales.reduce((a,s)=>a+(s.total||0),0),ab=sales.reduce((a,s)=>a+s.aberto,0),q=sales.reduce((a,s)=>a+s.qtd,0);
-  $('#kpis').innerHTML=`<div class="kpi"><span>Total vendido</span><b>${brl(tot)}</b></div><div class="kpi k2"><span>Itens vendidos</span><b>${q}</b></div><div class="kpi k3"><span>A receber no crediário</span><b>${brl(ab)}</b></div>`;
-  const today=new Date();today.setHours(0,0,0,0);
-  $('#tVen tbody').innerHTML=v.map(s=>`<tr>
-    <td data-l="Data">${esc(s.data)}</td><td data-l="Cliente"><b>${esc(s.cli)}</b></td>
-    <td data-l="Produto">${esc(s.marca)} ${esc(s.prod)}<br><span class="tag">${esc(s.sku)}</span></td>
-    <td data-l="Qtd" class="n">${esc(s.qtd)}</td><td data-l="Valor" class="n">${brl(s.total)}${s.n>1?`<br><span style="font-weight:500;color:var(--mut);font-size:13px">${s.n}x ${brl(s.vp)}</span>`:''}</td>
-    <td data-l="Pagamento">${esc(s.pay)}<br><span class="tag">${esc(s.cond)}</span></td>
-    <td data-l="Parcelas">${s.pay==='Crediário da loja'?`<div class="pp">${s.parc.map(p=>{const d=brToDate(p.venc);const late=!p.pago&&d&&d<today;return `<button type="button" class="pq${p.pago?' ok':late?' late':''}" data-id="${esc(s.id)}" data-k="${p.k}">${p.k+1}ª ${p.pago?'paga':esc(p.venc.slice(0,5))}</button>`}).join('')}</div>`:''}</td></tr>`).join('');
-  $('#mVen').hidden=!!v.length;$('#mVen').className='msg';$('#mVen').textContent=sales.length?'Nenhuma venda encontrada.':'Nenhuma venda registrada ainda. Abra um produto no catálogo e toque em “Registrar venda”.';
-}
-$('#vq').addEventListener('input',e=>{st.vq=e.target.value;renderSales()});
-$('#vf').addEventListener('change',e=>{st.vf=e.target.value;renderSales()});
-$('#tVen').addEventListener('click',e=>{
-  const b=e.target.closest('.pq');if(!b)return;
-  const s=sales.find(x=>x.id===b.dataset.id);if(!s)return;const p=s.parc[+b.dataset.k];
-  payCtx={s,p};
-  $('#payT').textContent=`Parcela ${p.k+1} de ${s.n}`;
-  $('#payTx').textContent=`${s.cli} · ${s.marca} ${s.prod} · ${brl(s.vp)} · vence ${p.venc||'—'}${p.pago?' · paga em '+p.pago:''}`;
-  $('#payOk').hidden=!!p.pago;$('#payUndo').hidden=!p.pago;openD($('#dPay'));
-});
-async function setPaid(v){
-  const {s,p}=payCtx;const c=colL(24+p.k);
-  try{
-    const chk=await getV(`Vendas!A${s.row}`);
-    if(!chk[0]||chk[0][0]!==s.id){toast('A planilha mudou. Atualizando a lista…');loadSales();closeD($('#dPay'));return}
-    await setV(`Vendas!${c}${s.row}`,[[v]]);closeD($('#dPay'));toast(v?'Parcela marcada como paga':'Pagamento desfeito');loadSales();
-  }catch(e){toast(mcpMsg(e))}
-}
-$('#payOk').addEventListener('click',()=>{const d=new Date();setPaid(`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`)});
-$('#payUndo').addEventListener('click',()=>setPaid(''));
-
-/* ---------- routing ---------- */
-function route(){
-  const v=location.hash==='#vendas'?'vendas':'catalogo';
-  $('#vCat').hidden=v!=='catalogo';$('#barCat').hidden=v!=='catalogo';$('#vVen').hidden=v!=='vendas';
-  for(const b of document.querySelectorAll('[data-go]'))b.setAttribute('aria-current',b.dataset.go===v?'page':'false');
-}
-for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>{location.hash=b.dataset.go==='vendas'?'vendas':'catalogo';route();window.scrollTo(0,0)});
-addEventListener('hashchange',route);route();
-
-/* ---------- QR & settings ---------- */
-const qrUrl=()=>appCfg.qrUrl&&/^https:\/\//.test(appCfg.qrUrl)?appCfg.qrUrl:DEF_QR;
-$('#bQr').addEventListener('click',()=>{
-  const u=qrUrl();
-  if(window.qrcode){const q=qrcode(0,'M');q.addData(u);q.make();$('#qrBox').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}else $('#qrBox').textContent='Não foi possível gerar o QR agora.';
-  $('#qUrl').textContent=u;$('#qWa').href='https://wa.me/?text='+encodeURIComponent('Confira nosso catálogo: '+u);openD($('#dQ'));
-});
-$('#qCopy').addEventListener('click',()=>{navigator.clipboard.writeText(qrUrl()).then(()=>toast('Link copiado'),()=>toast('Não foi possível copiar.'))});
-function renderLogo(){const l=appCfg.logo;$('#logo').innerHTML=l&&String(l).startsWith('/_blob/')?`<img src="${esc(l)}" alt="">`:'LP';$('#cLogoRm').hidden=!l}
-$('#bCfg').addEventListener('click',()=>{
-  const f=$('#cF');for(const k of ['p2','p3','p4'])f.elements[k].value=String(+(rate[k]*100).toFixed(2)).replace('.',',');
-  f.elements.qr.value=qrUrl();$('#cLogoRow').hidden=!assets||!db;renderLogo();openD($('#dC'));
-});
-$('#cLogo').addEventListener('change',async e=>{
-  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;toast('Enviando logomarca…');
-  try{const b=f.type==='image/svg+xml'||f.type==='image/png'?f:await shrink(f,800);const a=await assets.upload(b);const old=appCfg.logoId;await db.doc('config/app').set({...appCfg,logo:a.url,logoId:a.id});if(old)assets.delete(old).catch(()=>{});toast('Logomarca salva')}
-  catch(err){toast(err&&err.code==='unsupported_type'?err.message:'Não foi possível enviar a logomarca.')}
-});
-$('#cLogoRm').addEventListener('click',async()=>{const old=appCfg.logoId;try{await db.doc('config/app').set({...appCfg,logo:'',logoId:''});if(old)assets.delete(old).catch(()=>{});toast('Logomarca removida')}catch(e){toast('Não foi possível remover.')}});
-$('#cSave').addEventListener('click',async()=>{
-  const f=$('#cF'),nr={};for(const k of ['p2','p3','p4']){const n=num(f.elements[k].value);if(!(n>=0)){toast('Use só números nos percentuais, ex.: 10');return}nr[k]=n/100}
-  const q=f.elements.qr.value.trim();if(q&&!/^https:\/\//.test(q)){toast('O link do QR precisa começar com https://');return}
-  const b=$('#cSave');b.disabled=true;
-  try{
-    if(db&&q!==(appCfg.qrUrl||'')&&!(q===DEF_QR&&!appCfg.qrUrl))await db.doc('config/app').set({...appCfg,qrUrl:q});
-    const ch=['p2','p3','p4'].filter(k=>Math.abs(nr[k]-rate[k])>1e-9);
-    if(ch.length){
-      if(!mcp)throw {code:'server_not_connected'};
-      for(const k of ch){const r=rateRows[k];if(!r)throw {message:'não achei o quadro de acréscimos na Tabela de Preços'};await setV(`'Tabela de Preços'!J${r}`,[[String(+(nr[k]*100).toFixed(2)).replace('.',',')+'%']])}
-      await loadRates();await loadCatalog();
-    }
-    closeD($('#dC'));toast('Ajustes salvos');
-  }catch(e){toast(mcpMsg(e))}
-  b.disabled=false;
-});
-
-/* ---------- data loading ---------- */
-async function loadCatalog(){
-  let rows;
-  if(mcp){rows=await getV("'Catálogo'!A2:N1000")}
-  else{const r=await fetch(PUB_CAT,{cache:'no-store'});if(!r.ok)throw new Error('publicação '+r.status);rows=parseCSV(await r.text()).slice(1)}
-  items=rows.filter(r=>r[0]&&r[3]).map(r=>{const p={sku:r[0],marca:r[1]||'',tipo:r[2]||'',linha:r[3]||'',publico:r[4]||'',cod:r[5]||'',loja:r[6]||'',codigo:r[8]||'',preco:num(r[9])||0};p._h=norm([p.marca,p.linha,p.tipo,p.publico,p.sku,p.cod,p.codigo,p.loja].join(' '));return p});
-  renderFilters();renderCat();
-}
-async function loadStock(){
-  const rows=await getV('Estoque!A2:G1000');stock={};for(const r of rows)if(r[0])stock[r[0]]=num(r[6]);
-  renderCat();
-}
-async function loadRates(){
-  const rows=await getV("'Tabela de Preços'!I1:J300");const m={'2x':'p2','3x':'p3','4x ou mais':'p4'};
-  rows.forEach((r,i)=>{const k=m[String(r[0]||'').trim()];if(k){const n=num(r[1]);if(isFinite(n)){rate[k]=String(r[1]).includes('%')||n>1?n/100:n;rateRows[k]=i+1}}});
-}
-async function loadSales(){
-  const rows=await getV('Vendas!A2:AI3000');sales=rows.map(saleObj).filter(s=>s.id);renderSales();
-}
-let loading=false;
-async function loadAll(){
-  if(loading)return;loading=true;$('#bRef').disabled=true;
-  try{
-    if(mcp){
-      await loadRates();await loadCatalog();
-      await Promise.all([loadStock().catch(()=>{}),loadSales().catch(e=>{$('#mVen').textContent=mcpMsg(e)})]);
-    }else{await loadCatalog();$('#mVen').textContent='Vendas e estoque só aparecem dentro do claude.ai.'}
-    const d=new Date();$('#sub').textContent=`${items.length} produtos · atualizado às ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-    if(!items.length){$('#mCat').hidden=false;$('#mCat').textContent='A aba Catálogo está vazia.'}
-  }catch(e){
-    $('#mCat').hidden=false;$('#mCat').className='msg err';$('#mCat').textContent=mcpMsg(e);$('#sub').textContent='Sem conexão com a planilha';
-  }
-  loading=false;$('#bRef').disabled=false;
-}
-$('#bRef').addEventListener('click',loadAll);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadAll()});
-setInterval(()=>{if(document.visibilityState==='visible')loadAll()},90000);
-
-(async()=>{
-  const t=setTimeout(()=>{if(!items.length){$('#mCat').textContent='A planilha está demorando para responder…'}},10000);
-  mcp=await claude.use('mcp');
-  await loadAll();clearTimeout(t);
-})();
-(async()=>{
-  db=await claude.use('db');if(!db)return;
-  claude.use('assets').then(a=>{assets=a});
-  db.collection('fotos').onSnapshot(s=>{fotos={};for(const d of s.docs)fotos[d.id]=d.data();renderCat();if(cur&&$('#dP').classList.contains('on'))fillP(cur)},()=>{});
-  db.doc('config/app').onSnapshot(s=>{appCfg=s.exists?{...s.data()}:{};renderLogo()},()=>{});
-})();
-}
-</script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
